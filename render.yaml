@@ -1,0 +1,20 @@
+services:
+  - type: worker
+    name: body-dynamics-bot
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python src/main.py"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATASET_PATH
+        value: data/body_dynamics_bot_dataset_with_bodymap.xlsx
+      - key: BODYMAP_FRONT_PATH
+        value: data/bodymap_front.png
+      - key: BODYMAP_BACK_PATH
+        value: data/bodymap_back.png
+      - key: DATABASE_PATH
+        value: data/bot.sqlite3
+      - key: CACHE_DIR
+        value: data/cache
